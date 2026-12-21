@@ -47,13 +47,13 @@ function KpiCard({
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
       <p className="text-xs font-medium text-slate-500">{label}</p>
-      <div className="mt-2 flex items-baseline justify-between gap-2">
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
         <span className="tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
           {value}
         </span>
         <span
           className={cn(
-            "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums",
+            "inline-flex shrink-0 whitespace-nowrap items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums",
             isGood
               ? "bg-emerald-50 text-emerald-700"
               : "bg-rose-50 text-rose-700"

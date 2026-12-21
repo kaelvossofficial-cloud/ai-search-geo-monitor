@@ -233,10 +233,10 @@ export default function PromptsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50/70 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="w-10 px-4 py-3">
+                  <th className="w-9 px-3 py-3">
                     <input
                       type="checkbox"
                       aria-label="Select all prompts"
@@ -248,11 +248,11 @@ export default function PromptsPage() {
                       className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     />
                   </th>
-                  <th className="px-3 py-3">Prompt</th>
-                  <th className="px-3 py-3">Intent</th>
-                  <th className="px-3 py-3">Visibility</th>
+                  <th className="px-2 py-3">Prompt</th>
+                  <th className="px-2 py-3">Intent</th>
+                  <th className="px-2 py-3">Visibility</th>
                   {ENGINES.map((e) => (
-                    <th key={e.id} className="px-2 py-3 text-center">
+                    <th key={e.id} className="px-1.5 py-3 text-center whitespace-nowrap">
                       <span className="inline-flex items-center gap-1">
                         <span
                           className="h-2 w-2 rounded-full"
@@ -262,8 +262,8 @@ export default function PromptsPage() {
                       </span>
                     </th>
                   ))}
-                  <th className="px-3 py-3">Scanned</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-2 py-3">Scanned</th>
+                  <th className="px-3 py-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -274,7 +274,7 @@ export default function PromptsPage() {
                     className="cursor-pointer transition-colors hover:bg-slate-50/90"
                   >
                     <td
-                      className="px-4 py-3"
+                      className="px-3 py-3"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <input
@@ -285,20 +285,20 @@ export default function PromptsPage() {
                         className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                       />
                     </td>
-                    <td className="max-w-xs px-3 py-3">
+                    <td className="max-w-[210px] px-2 py-3">
                       <p className="truncate font-medium text-slate-900">{p.text}</p>
                       <p className="text-xs text-slate-400">
                         {p.topic} · ~{p.volumeEstimate.toLocaleString()}/mo
                       </p>
                     </td>
-                    <td className="px-3 py-3">
-                      <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                    <td className="px-2 py-3 whitespace-nowrap">
+                      <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                         {p.intent}
                       </span>
                     </td>
-                    <td className="px-3 py-3">
-                      <div className="flex items-center gap-2">
-                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100">
+                    <td className="px-2 py-3 whitespace-nowrap">
+                      <div className="flex items-center gap-1.5">
+                        <div className="h-1.5 w-12 overflow-hidden rounded-full bg-slate-100">
                           <div
                             className="h-full rounded-full bg-blue-600"
                             style={{ width: `${Math.min(100, p.visibilityScore)}%` }}
@@ -312,7 +312,7 @@ export default function PromptsPage() {
                     {ENGINES.map((e) => {
                       const ans = p.answers[e.id];
                       return (
-                        <td key={e.id} className="px-2 py-3 text-center">
+                        <td key={e.id} className="px-1.5 py-3 text-center whitespace-nowrap">
                           {ans?.error ? (
                             <span
                               title={ans.error}
@@ -321,7 +321,7 @@ export default function PromptsPage() {
                               <AlertCircle className="h-3.5 w-3.5" />
                             </span>
                           ) : ans?.mentioned ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-800 tabular-nums">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-800 tabular-nums">
                               <span
                                 className="h-1.5 w-1.5 rounded-full"
                                 style={{ backgroundColor: e.color }}
@@ -334,11 +334,11 @@ export default function PromptsPage() {
                         </td>
                       );
                     })}
-                    <td className="whitespace-nowrap px-3 py-3 text-xs text-slate-500">
+                    <td className="whitespace-nowrap px-2 py-3 text-xs text-slate-500">
                       {timeAgo(p.lastScanned)}
                     </td>
                     <td
-                      className="whitespace-nowrap px-4 py-3 text-right"
+                      className="whitespace-nowrap px-3 py-3 text-right"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="inline-flex items-center gap-1">
